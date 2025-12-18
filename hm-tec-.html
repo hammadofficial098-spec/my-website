@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Solar Installation & Electrician Services — Deluxe</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg1:#0b1720;
+    --bg2:#062c45;
+    --gold:#ffd166;
+    --accent:#00c6ff;
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.12);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;
+    color:#fff;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.02), transparent),
+                linear-gradient(120deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* ---------- Animated gradient overlay ---------- */
+  .animated-gradient{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background: linear-gradient(120deg, rgba(0,198,255,0.06), rgba(255,209,102,0.03), rgba(0,123,255,0.04));
+    mix-blend-mode:screen;
+    animation: moveGradient 12s linear infinite;
+    filter: blur(40px) brightness(1.05);
+  }
+  @keyframes moveGradient{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* ---------- Floating decorative icons (solar, bolt, gear) ---------- */
+  .float-icons{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden }
+  .float-icons svg{
+    position:absolute; width:64px; height:64px; opacity:0.08; filter:drop-shadow(0 6px 18px rgba(0,0,0,0.5));
+    transform-origin:center;
+    will-change: transform, top, left;
+  }
+  .f1{ left:10%; top:15%; animation:floatA 18s ease-in-out infinite; }
+  .f2{ left:80%; top:8%; animation:floatB 22s ease-in-out infinite; transform:rotate(20deg); }
+  .f3{ left:25%; top:70%; animation:floatC 20s ease-in-out infinite; }
+  .f4{ left:70%; top:60%; animation:floatA 24s ease-in-out infinite; transform:rotate(-10deg); }
+  @keyframes floatA{ 0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-30px) rotate(8deg)} 100%{transform:translateY(0) rotate(0)} }
+  @keyframes floatB{ 0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-50px) rotate(-12deg)} 100%{transform:translateY(0) rotate(0)} }
+  @keyframes floatC{ 0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(25px) rotate(6deg)} 100%{transform:translateY(0) rotate(0)} }
+
+  /* ---------- Top navigation ---------- */
+  header.site-header{
+    position:relative; z-index:5;
+    padding:44px 20px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    backdrop-filter: blur(6px);
+  }
+  .brand{
+    display:flex; gap:14px; align-items:center;
+  }
+  .logo{
+    width:64px; height:64px; border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#012;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.6), 0 2px 10px rgba(255,209,102,0.06);
+    font-family: 'Poppins';
+  }
+  .brand h1{ font-size:20px; letter-spacing:0.4px; font-weight:700; color:var(--gold) }
+  .brand p{ font-size:12px; color:#cfeeff; opacity:0.9; margin-top:2px }
+
+  nav.top-nav{ display:flex; gap:14px; align-items:center }
+  nav.top-nav a{
+    color:#dff7ff; text-decoration:none; padding:8px 14px; border-radius:12px;
+    font-weight:600; font-size:14px; opacity:0.95;
+  }
+  nav.top-nav a.cta{
+    background: linear-gradient(90deg,var(--gold),#ffd585); color:#041018; box-shadow:0 6px 18px rgba(255,209,102,0.12)
+  }
+  nav.top-nav a:hover{ transform:translateY(-3px) }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; z-index:2; padding:80px 20px 40px; text-align:left; max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center;
+  }
+  .hero-left { padding:12px 0 }
+  .kicker{ display:inline-block; background:rgba(255,255,255,0.04); color:var(--gold); padding:8px 12px; border-radius:999px; font-weight:700; font-size:13px; margin-bottom:18px }
+  h2.hero-title{
+    font-size:40px; line-height:1.03; margin-bottom:16px;
+    background: linear-gradient(90deg,var(--gold),#fff 60%, var(--accent));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    letter-spacing:-0.6px;
+  }
+  p.lead{ color:#dff7ff; opacity:0.92; margin-bottom:22px; font-size:16px }
+
+  .hero-cta{ display:flex; gap:12px; align-items:center }
+  .btn{
+    display:inline-flex; gap:10px; align-items:center; padding:12px 18px; border-radius:12px;
+    background:linear-gradient(90deg,var(--accent),#0073b8); color:#fff; text-decoration:none; font-weight:700;
+    box-shadow:0 10px 30px rgba(0,198,255,0.12);
+  }
+  .btn.alt{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:#dff7ff; font-weight:600 }
+
+  /* ---------- Hero right card (quick contact) ---------- */
+  .quick-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:16px; padding:22px; box-shadow: 0 12px 46px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+  }
+  .quick-card .phone{ display:flex; align-items:center; gap:12px; margin-bottom:10px }
+  .quick-card .phone strong{ font-size:18px; color:var(--gold) }
+  .quick-card small{ color:#cfeeff; opacity:0.9; display:block }
+
+  /* ---------- Services grid ---------- */
+  .section{ max-width:1200px; margin:36px auto; padding:0 20px 60px; z-index:2; position:relative }
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+  .service{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius:14px; padding:22px; min-height:140px; position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.03); transition:transform .36s cubic-bezier(.2,.9,.3,1), box-shadow .36s;
+  }
+  .service .icon{
+    width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--gold)); color:#041018; font-size:20px; font-weight:800;
+    box-shadow:0 8px 30px rgba(0,0,0,0.55);
+    position:absolute; right:18px; top:-26px; transform:rotate(15deg)
+  }
+  .service h3{ font-size:18px; color:var(--gold); margin-bottom:8px }
+  .service p{ font-size:14px; color:#dff7ff; opacity:0.9; line-height:1.35 }
+  .service:hover{ transform:translateY(-10px); box-shadow: 0 28px 80px rgba(0,0,0,0.6) }
+
+  /* ---------- Features / benefits ---------- */
+  .features{ margin-top:26px; display:flex; gap:16px; flex-wrap:wrap }
+  .feature{ background:var(--glass); border-radius:12px; padding:10px 14px; font-size:14px; color:#dff7ff; border:1px solid rgba(255,255,255,0.03) }
+
+  /* ---------- Testimonials strip ---------- */
+  .test-strip{ margin:36px auto 0; max-width:1100px; padding:18px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; gap:18px; align-items:center }
+  .test-strip p{ color:#dff7ff; opacity:0.95; font-size:14px }
+
+  /* ---------- Footer ---------- */
+  footer{ margin-top:60px; padding:30px 20px; text-align:center; color:#dff7ff; opacity:0.9; border-top:1px solid rgba(255,255,255,0.03) }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .hero{ grid-template-columns:1fr 340px }
+    .services-grid{ grid-template-columns:repeat(2,1fr) }
+  }
+  @media (max-width:700px){
+    header.site-header{ padding:18px 14px }
+    .hero{ grid-template-columns:1fr; text-align:center; gap:18px; padding:36px 18px }
+    .hero-right{ order:2 }
+    .services-grid{ grid-template-columns:1fr }
+    .service .icon{ right:12px; top:-18px }
+  }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:all .8s cubic-bezier(.2,.8,.2,1); will-change: transform, opacity }
+  .reveal.visible{ opacity:1; transform:none }
+
+  /* ---------- Dark mode toggle small effect ---------- */
+  .dark-mode .logo{ box-shadow: 0 8px 26px rgba(0,0,0,0.8), 0 2px 10px rgba(255,209,102,0.02) }
+</style>
+</head>
+<body>
+
+  <!-- decorative animated overlays -->
+  <div class="animated-gradient" aria-hidden="true"></div>
+
+  <!-- floating svg icons -->
+  <div class="float-icons" aria-hidden="true">
+    <!-- solar panel icon -->
+    <svg class="f1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="5" width="20" height="12" rx="1" fill="#ffd166"/>
+      <path d="M3 7h18M3 10h18M3 13h18" stroke="#012" stroke-width="0.6" opacity="0.28"/>
+    </svg>
+    <!-- bolt -->
+    <svg class="f2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 2L3 14h7l-1 8L21 10h-7l-1-8z" fill="#00c6ff" />
+    </svg>
+    <!-- gear -->
+    <svg class="f3" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" fill="#ffd166"/>
+      <path d="M19 12a7 7 0 01-.2 1.8l2.1 1.6-1.5 2.6-2.2-.7A6.9 6.9 0 0114 19l-.3 2.3H10.3L10 19a6.9 6.9 0 01-3.2-1.7l-2.2.7L3 15.4l2.1-1.6A7 7 0 014 12c0-.6.06-1.2.2-1.8L2.1 8.6 3.6 6 5.8 6.7A6.9 6.9 0 019 5l.3-2.3h3.4L13 5a6.9 6.9 0 013.2 1.7l2.2-.7L21 8.6l-2.1 1.6c.14.6.1 1.2.1 1.8z" fill="#fff" opacity="0.06"/>
+    </svg>
+    <!-- sun -->
+    <svg class="f4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="4" fill="#ffd166"/>
+      <g opacity="0.12" fill="#ffd166"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="19" y="11.4" width="4" height="1.2"/></g>
+    </svg>
+  </div>
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">HM</div>
+      <div>
+        <h1>HM TEC</h1>
+        <p>Solar & Electrical Solutions</p>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="cta">Contact / WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- hero -->
+  <main>
+    <section class="hero" role="region" aria-label="Hero">
+      <div class="hero-left">
+        <span class="kicker reveal">Premium • Trusted • 24/7</span>
+        <h2 class="hero-title reveal">High-Quality Solar Installation & Reliable Electrical Work</h2>
+        <p class="lead reveal">We design, install and maintain residential & commercial solar systems. Full inverter support, short-circuit repair and emergency service — all backed by experienced technicians.</p>
+
+        <div class="hero-cta reveal">
+          <a class="btn" href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+          </a>
+          <a class="btn alt" href="#contact">Get a Quote</a>
+        </div>
+
+        <div style="margin-top:18px" class="reveal features">
+          <div class="feature">Free Site Survey</div>
+          <div class="feature">Certified Technicians</div>
+          <div class="feature">Warranty Included</div>
+        </div>
+      </div>
+
+      <aside class="hero-right reveal hero-right">
+        <div class="quick-card">
+          <div class="phone">
+            <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(90deg,var(--gold),#fff);display:flex;align-items:center;justify-content:center;color:#012;font-weight:800">☎</div>
+            <div>
+              <strong>0300-1234567</strong>
+              <small>Call or WhatsApp — 24/7</small>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+          <p style="font-size:14px;color:#dff7ff">Quick Services:</p>
+          <ul style="list-style:none;margin-top:8px;padding-left:0;color:#dff7ff;opacity:0.95">
+            <li>• Solar Panel Installation</li>
+            <li>• Inverter Repair & Install</li>
+            <li>• Short Circuit Fixes</li>
+          </ul>
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <a class="btn" href="tel:+923001234567"><i class="fa fa-phone"></i> Call Now</a>
+            <a class="btn alt" href="mailto:services@example.com">Email</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- services -->
+    <section id="services" class="section" aria-label="Services">
+      <div class="reveal" style="margin-bottom:18px">
+        <h3 style="color:var(--gold);margin-bottom:6px">Our Services</h3>
+        <p style="color:#dff7ff;opacity:0.95">Complete solar & electrical care — designed to save you money and keep you safe.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service reveal">
+          <div class="icon"><i class="fa-solid fa-solar-panel"></i></div>
+          <h3>Solar Panel Installation</h3>
+          <p>Turn sunlight into savings — customized system design and professional mounting with top-grade panels.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon"><i class="fa-solid fa-plug"></i></div>
+          <h3>Inverter Install & Repair</h3>
+          <p>We handle all major inverter brands — setup, tuning and timely maintenance so your system performs optimally.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Electrical Work & Safety</h3>
+          <p>From rewiring to emergency short-circuit fixes, our certified electricians restore power safely and quickly.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Warranty & Support</h3>
+          <p>Reliable post-installation support with workmanship warranty — we stand by our installations.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon"><i class="fa-solid fa-building"></i></div>
+          <h3>Commercial Systems</h3>
+          <p>Scalable solar for businesses: ROI modelling, system design, and full project management.</p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon"><i class="fa-solid fa-house"></i></div>
+          <h3>Residential Solutions</h3>
+          <p>Home energy independence with user-friendly systems, clean installations, and helpful financing options.</p>
+        </article>
+      </div>
+
+      <div class="test-strip reveal" style="margin-top:18px">
+        <i class="fa fa-quote-left" style="color:var(--gold);font-size:20px;margin-right:8px"></i>
+        <p>“Quick, professional and affordable — HM TEC installed our rooftop system in 3 days. Highly recommended!” — A happy customer</p>
+      </div>
+    </section>
+
+    <!-- about & contact -->
+    <section id="about" class="section" aria-label="About & Contact">
+      <div class="reveal" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1;min-width:260px">
+          <h3 style="color:var(--gold);margin-bottom:8px">About Us / ہمارے بارے میں</h3>
+          <p style="color:#dff7ff;opacity:0.95">ہم آپ کے علاقے میں پیشہ ورانہ سولر پینل کی تنصیب اور قابل اعتماد الیکٹریکل خدمات فراہم کرتے ہیں۔ ہنگامی صورتحال میں 24/7 دستیاب ہیں۔</p>
+        </div>
+
+        <div id="contact" style="min-width:260px">
+          <h3 style="color:var(--gold);margin-bottom:8px">Contact / رابطہ کریں</h3>
+          <p style="color:#dff7ff">📞 <strong>0300-1234567</strong> — <a href="https://wa.me/923001234567" style="color:var(--gold);text-decoration:none">WhatsApp</a></p>
+          <p style="color:#dff7ff">📧 <strong>services@example.com</strong></p>
+          <p style="color:#dff7ff">📍 Serving your city — Onsite estimates available</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <small> &copy; 2025 HM TEC — All rights reserved • Designed with care</small>
+  </footer>
+
+  <!-- small UI controls -->
+  <a aria-label="WhatsApp" title="Chat on WhatsApp" href="https://wa.me/923001234567" target="_blank"
+     style="position:fixed;right:18px;bottom:96px;background:#25D366;color:#032;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 12px 40px rgba(37,211,102,0.14);z-index:9">
+    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+  </a>
+
+  <button id="darkToggle" aria-label="Toggle dark mode" title="Toggle theme"
+    style="position:fixed;right:18px;bottom:18px;background:var(--gold);border:0;padding:10px 14px;border-radius:12px;font-weight:800;color:#041018;z-index:9;cursor:pointer;">
+    🌙
+  </button>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold:0.15});
+  reveals.forEach(r => obs.observe(r));
+
+  // Simple floating icons slight random drift for variety
+  const svgs = document.querySelectorAll('.float-icons svg');
+  svgs.forEach((s, i)=>{
+    const delay = (i * 0.8) + Math.random()*2;
+    s.style.animationDelay = `${delay}s`;
+  });
+
+  // Dark mode toggle (adds class to body)
+  const toggle = document.getElementById('darkToggle');
+  toggle.addEventListener('click', ()=> {
+    document.body.classList.toggle('dark-mode');
+    // subtle visual feedback
+    toggle.animate([{transform:'scale(1)'},{transform:'scale(0.96)'},{transform:'scale(1)'}],{duration:220});
+  });
+
+  // small accessibility: focus outline for keyboard users
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Tab') document.body.style.outline = 'none';
+  });
+</script>
+</body>
+</html>
